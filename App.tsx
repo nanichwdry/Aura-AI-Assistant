@@ -900,6 +900,7 @@ const App: React.FC = () => {
     }
     
     if (action === 'Music') {
+      setMusicMinimized(false);
       setShowMusic(true);
       return;
     }
@@ -1259,7 +1260,7 @@ const App: React.FC = () => {
 
   return (
     <AuraV3Wrapper>
-      {!classicMode && <JarvisDashboard status={String(status)} idle={status===AssistantStatus.IDLE} muted={isMuted} token={jarvisToken} setToken={setJarvisToken} agents={jarvisAgents} messages={messages} input={textInput} setInput={setTextInput} send={handleSendText} toggleVoice={handleToggleSession} toggleMute={()=>setIsMuted(!isMuted)} settings={()=>setIsSettingsOpen(true)} classic={()=>setClassicMode(true)} newChat={()=>{avatarRef.current?.interrupt();setMessages([]);setTextInput('');}} tool={handleQuickAction} avatarMode={avatarMode} toggleAvatar={()=>{avatarReady.current=false;setAvatarError('');setAvatarMode(x=>!x);}} avatar={<><AvatarStream ref={avatarRef} muted={isMuted} onReady={onAvatarReady} onError={onAvatarError}/>{avatarError&&<p role="alert">{avatarError}</p>}</>}/>}
+      {!classicMode && <JarvisDashboard apps={QUICK_ACTIONS} status={String(status)} idle={status===AssistantStatus.IDLE} muted={isMuted} token={jarvisToken} setToken={setJarvisToken} agents={jarvisAgents} messages={messages} input={textInput} setInput={setTextInput} send={handleSendText} toggleVoice={handleToggleSession} toggleMute={()=>setIsMuted(!isMuted)} settings={()=>setIsSettingsOpen(true)} classic={()=>setClassicMode(true)} newChat={()=>{avatarRef.current?.interrupt();setMessages([]);setTextInput('');}} tool={handleQuickAction} avatarMode={avatarMode} toggleAvatar={()=>{avatarReady.current=false;setAvatarError('');setAvatarMode(x=>!x);}} avatar={<><AvatarStream ref={avatarRef} muted={isMuted} onReady={onAvatarReady} onError={onAvatarError}/>{avatarError&&<p role="alert">{avatarError}</p>}</>}/>}
       {classicMode && <div className={`aura-workspace ${isDark ? "workspace-dark" : "workspace-light"} fixed inset-0 h-screen w-screen overflow-hidden`}>
         <div className="workspace-ambient" aria-hidden="true" style={appBackground ? { backgroundImage: `linear-gradient(0deg, ${isDark ? "#101214e8" : "#f6f8f6e8"}, ${isDark ? "#101214e8" : "#f6f8f6e8"}), url(${appBackground})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined} />
 

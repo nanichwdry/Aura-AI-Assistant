@@ -1,0 +1,3 @@
+# Aura Apps Hub
+
+The new default dashboard now renders the existing QUICK_ACTIONS catalog, so the same 18 app launchers remain available without switching to Classic. Favorites are stored locally (names only). Weather previews use the existing server tool endpoint with an explicitly entered city; news previews use the existing RSS endpoint; music launches the existing player, including its playback controls. No fake temperatures, headlines or track playback state. Provider configuration and live browser testing remain required. The music preview is decorative, not an audio visualizer. All existing drawers and Classic remain available.
