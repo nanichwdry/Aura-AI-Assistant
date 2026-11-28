@@ -11,6 +11,8 @@ export async function createPlan(message, availableTools) {
 
 Available tools: ${availableTools.join(', ')}
 
+For software architecture, code review, DevOps, frontend, project planning or testing advice, use specialist_consult with input {"specialist": "backend|review|devops|frontend|project|api|qa", "task": "specific user request and relevant provided context"}. Choose exactly one listed specialist ID per step. For complex requests, consult up to three specialists within the five-step limit. These are advisory only; never represent consultations as completed external actions. Preserve existing tools for ordinary requests.
+
 Return JSON:
 {
   "goal": "clear goal statement",

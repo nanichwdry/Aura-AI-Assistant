@@ -1,8 +1,13 @@
 import OpenAI from 'openai';
+import { consultSpecialist } from './specialists.js';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export const tools = {
+  async specialist_consult(input) {
+    return consultSpecialist(input, openai);
+  },
+
   async route_planner(input) {
     const { planRoute } = await import('../tools/route_planner.js');
     return await planRoute(input);
