@@ -168,7 +168,7 @@ app.use(authMiddleware);
 app.post('/api/avatar-token', createAvatarTokenHandler());
 
 app.get('/api/memory', (req, res) => {
-  const rows = db.prepare('SELECT key, value FROM memories WHERE lower(key) NOT LIKE \'%token%\'').all();
+  const rows = db.prepare('SELECT key, value FROM memories').all().filter(r => !/token|secret|password|credential|api.?key/i.test(r.key));
   res.json(Object.fromEntries(rows.map(r => [r.key, r.value])));
 });
 
@@ -812,10 +812,11 @@ app.post('/api/tools/run', async (req, res) => {
         
       case 'memory':
         if (input.action === 'save' && input.key && input.value) {
+          if (typeof input.key !== 'string' || /token|secret|password|credential|api.?key/i.test(input.key)) { result = {error:'Reserved or invalid memory key'}; break; }
           db.prepare('INSERT OR REPLACE INTO memories (key, value, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP)').run(input.key, input.value);
           result = { message: `Memory saved: ${input.key} = ${input.value}` };
         } else if (input.action === 'get') {
-          const rows = db.prepare('SELECT key, value FROM memories').all();
+          const rows = db.prepare('SELECT key, value FROM memories').all().filter(r => !/token|secret|password|credential|api.?key/i.test(r.key));
           result = Object.fromEntries(rows.map(r => [r.key, r.value]));
         } else {
           result = { message: 'Aura Memory ready. Use action: "save" or "get"' };
