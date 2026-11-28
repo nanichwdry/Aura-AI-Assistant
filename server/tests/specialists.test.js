@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { consultSpecialist, specialistIds } from '../agent/specialists.js';
+import { consultSpecialist, specialistIds, specialistCatalog } from '../agent/specialists.js';
 test('all vendored profiles load and use advisory-only requests', async () => {
   for (const specialist of specialistIds) {
     const client = { chat: { completions: { create: async request => {
@@ -17,4 +17,10 @@ test('reject unknown IDs and invalid tasks before model calls', async () => {
   for (const input of [{specialist:'../../etc/passwd',task:'x'},{specialist:'backend',task:''},{specialist:'backend',task:'x'.repeat(20001)},null]) {
     assert.equal((await consultSpecialist(input, null)).success,false);
   }
+});
+
+test('catalog matches routable roles', () => {
+  assert.equal(specialistIds.length, 35);
+  assert.deepEqual(specialistCatalog.map(x => x.id), specialistIds);
+  assert.equal(new Set(specialistIds).size, specialistIds.length);
 });

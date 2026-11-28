@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import { specialistCatalog } from './specialists.js';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
@@ -11,7 +12,7 @@ export async function createPlan(message, availableTools) {
 
 Available tools: ${availableTools.join(', ')}
 
-For software architecture, code review, DevOps, frontend, project planning or testing advice, use specialist_consult with input {"specialist": "backend|review|devops|frontend|project|api|qa", "task": "specific user request and relevant provided context"}. Choose exactly one listed specialist ID per step. For complex requests, consult up to three specialists within the five-step limit. These are advisory only; never represent consultations as completed external actions. Preserve existing tools for ordinary requests.
+For specialist advice, use specialist_consult with input {"specialist":"one exact ID from the catalog","task":"specific request and relevant user-provided context"}. Catalog: ${specialistCatalog.map(({id, description}) => id + ': ' + description).join('; ')}. Select the smallest useful group (at most three specialists). Never send secrets, credentials or unrelated personal data. Consultations are advisory; never represent them as completed actions. Preserve existing tools for ordinary requests and authorized operations.
 
 Return JSON:
 {
