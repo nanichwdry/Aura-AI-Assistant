@@ -1,0 +1,17 @@
+{
+  "name": "Aura JARVIS",
+  "short_name": "Aura",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071b2a",
+  "theme_color": "#071b2a",
+  "icons": [
+    {
+      "src": "/jarvis-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
