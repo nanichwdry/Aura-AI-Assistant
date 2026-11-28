@@ -12,7 +12,10 @@ export function mountJarvis(app, client) {
     if (!timingSafeEqual(digest(supplied),digest('Bearer '+secret))) return res.status(401).json({error:'Invalid owner token'});
     next();
   }
-  const scheduler=createScheduler(app.get('db'),task=>runJarvis(task,client));
+  const scheduler=createScheduler(app.get('db'),async task=>{
+    if ((process.env.AURA_JARVIS_TOKEN||'').length<32) throw Error('JARVIS disabled');
+    return runJarvis(task,client);
+  });
   app.get('/api/jarvis/jobs',authorize,(_req,res)=>res.json({jobs:scheduler.list()}));
   app.post('/api/jarvis/jobs',authorize,(req,res)=>{try{res.json(scheduler.add(req.body?.task,req.body?.at));}catch(e){res.status(400).json({error:e.message});}});
   app.post('/api/jarvis/jobs/cancel',authorize,(req,res)=>res.json({cancelled:scheduler.cancel(String(req.body?.id||''))}));

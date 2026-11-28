@@ -9,7 +9,8 @@
     "setup": "node setup.js",
     "migrate": "node migrations/001_harden_personalization.js && node migrations/002_users_devices.js",
     "test": "node tests/personalization.test.js && node tests/production_blockers.test.js",
-    "cleanup": "node cleanup.js"
+    "cleanup": "node cleanup.js",
+    "test:jarvis": "node --test tests/specialists.test.js tests/jarvis.test.js tests/jarvis-extras.test.js"
   },
   "dependencies": {
     "better-sqlite3": "^9.2.2",
