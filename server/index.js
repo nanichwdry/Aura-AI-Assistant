@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { createAvatarTokenHandler } from './routes/avatar.js';
 import express from 'express';
+import { mountJarvis } from './routes/jarvis.js';
 import Database from 'better-sqlite3';
 import cors from 'cors';
 import OpenAI from 'openai';
@@ -162,16 +163,18 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
+mountJarvis(app, openai);
 app.use(authMiddleware);
 app.post('/api/avatar-token', createAvatarTokenHandler());
 
 app.get('/api/memory', (req, res) => {
-  const rows = db.prepare('SELECT key, value FROM memories').all();
+  const rows = db.prepare('SELECT key, value FROM memories WHERE lower(key) NOT LIKE \'%token%\'').all();
   res.json(Object.fromEntries(rows.map(r => [r.key, r.value])));
 });
 
 app.post('/api/memory', (req, res) => {
   const { key, value } = req.body;
+  if (typeof key !== 'string' || /token|secret|password|credential|api.?key/i.test(key)) return res.status(400).json({success:false,error:'Reserved or invalid memory key'});
   db.prepare('INSERT OR REPLACE INTO memories (key, value, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP)').run(key, value);
   res.json({ success: true });
 });

@@ -1,0 +1,7 @@
+# Aura JARVIS mode
+
+Set AURA_JARVIS_TOKEN in server/.env to a random secret of at least 32 characters (generate locally with node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"). Set OPENAI_API_KEY on server. Never commit secrets or use VITE_ for this token. Restart backend, enter token in the JARVIS field in the frontend, and restart any active voice session. Token stays in component memory only. Use localhost or HTTPS. The existing Gemini live model configuration is unchanged and must be supported by your account.
+
+Typed requests use the advisory orchestrator while enabled. Voice exposes consult_specialists to the existing Gemini session. Up to three specialists run concurrently; one synthesis call follows. No specialist has action tools. Owner token protects new endpoints; a process-wide rate limit and concurrency cap bound cost. This does not secure all legacy routes; do not expose the legacy backend publicly without an authentication review. Global memory is no longer automatically sent to voice; reserved credential-like keys are filtered from memory reads and blocked on writes. Existing Gemini frontend key handling still requires a production security review.
+
+Run from server: node --test tests/specialists.test.js tests/jarvis.test.js. Test typed and live voice requests locally. Existing wake word, screen vision, scheduled execution, smart home, and mobile integration are not implemented by this change.
