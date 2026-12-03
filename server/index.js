@@ -1,3 +1,4 @@
+import { googleResearch } from './tools/google_research.js';
 import { newsArticle } from './tools/news_article.js';
 import { news_fetch } from './tools/news_fetch.js';
 import 'dotenv/config';
@@ -334,6 +335,9 @@ app.post('/api/tools/run', async (req, res) => {
         }
         break;
         
+      case 'google_research':
+        result = await googleResearch(input);
+        break;
       case 'news_article':
         result = await newsArticle(input);
         break;
