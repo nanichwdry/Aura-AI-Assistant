@@ -1,3 +1,4 @@
+import { news_fetch } from './tools/news_fetch.js';
 import 'dotenv/config';
 import { createAvatarTokenHandler } from './routes/avatar.js';
 import express from 'express';
@@ -333,6 +334,12 @@ app.post('/api/tools/run', async (req, res) => {
         break;
         
       case 'news':
+        if (input.language && input.language !== 'en') {
+          const localized = await news_fetch(input);
+          if (!localized.success) return res.status(502).json(localized);
+          result = localized.data.articles;
+          break;
+        }
         try {
           const category = input.category || 'general';
           const country = input.country || 'us';
