@@ -1,3 +1,4 @@
+import { googleResearch } from './google_research.js';
 import { search } from '../services/searchService.js';
 
 // Only a configured, trusted content provider may supply licensed full text.
@@ -23,6 +24,12 @@ export async function newsArticle(input = {}, deps = { search, fetch: globalThis
         }
       }
     } catch { /* fall back to attributed evidence */ }
+  }
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const research = await googleResearch({ query: 'Explain this news story in detail, with timeline and confirmed facts: ' + title, language: input.language, urls: url ? [url] : [] });
+      return { title, url, description, mode: 'summary', ...research };
+    } catch { /* fall back to existing search provider */ }
   }
   const evidence = await deps.search(title, 5).catch(() => []);
   return { title, url, description, mode: 'summary', evidence: evidence.map(item => ({
